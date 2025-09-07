@@ -1,0 +1,190 @@
+--[[
+    MOON HUB - Blox Fruits
+    Feito por Souza & ChatGPT
+    Tudo em 1 script pronto para uso
+]]--
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ======= ScreenGui =======
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MoonHubGui"
+screenGui.Parent = playerGui
+
+-- ======= Main Frame =======
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 450, 0, 400)
+mainFrame.Position = UDim2.new(0.5, -225, 0.5, -200)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "MOON HUB - Blox Fruits"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.Parent = mainFrame
+
+-- Créditos
+local credits = Instance.new("TextLabel")
+credits.Size = UDim2.new(1, -10, 0, 20)
+credits.Position = UDim2.new(0, 5, 1, -25)
+credits.BackgroundTransparency = 1
+credits.Text = "Feito por Souza & ChatGPT"
+credits.TextColor3 = Color3.fromRGB(200, 200, 200)
+credits.Font = Enum.Font.Gotham
+credits.TextScaled = true
+credits.TextXAlignment = Enum.TextXAlignment.Right
+credits.Parent = mainFrame
+
+-- ======= Tabs Frame =======
+local tabsFrame = Instance.new("Frame")
+tabsFrame.Size = UDim2.new(1, 0, 1, -50)
+tabsFrame.Position = UDim2.new(0, 0, 0, 50)
+tabsFrame.BackgroundTransparency = 1
+tabsFrame.Parent = mainFrame
+
+-- Função para criar tabs
+local function createTab(name)
+    local tab = Instance.new("Frame")
+    tab.Size = UDim2.new(1, 0, 1, 0)
+    tab.BackgroundTransparency = 1
+    tab.Visible = false
+    tab.Name = name
+    tab.Parent = tabsFrame
+    return tab
+end
+
+-- Criando tabs
+local autoFarmTab = createTab("AutoFarm")
+local questsTab = createTab("Quests")
+local itemsTab = createTab("ItemsFarm")
+local statusTab = createTab("Status")
+local configTab = createTab("Config")
+local miscTab = createTab("Misc")
+
+-- ======= Função para alternar tabs =======
+local tabButtons = {}
+local function createTabButton(name, positionY)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 100, 0, 30)
+    btn.Position = UDim2.new(0, 10, 0, positionY)
+    btn.Text = name
+    btn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Font = Enum.Font.Gotham
+    btn.TextScaled = true
+    btn.Parent = mainFrame
+
+    btn.MouseButton1Click:Connect(function()
+        -- Esconde todas as tabs
+        for _, t in pairs({autoFarmTab, questsTab, itemsTab, statusTab, configTab, miscTab}) do
+            t.Visible = false
+        end
+        -- Mostra a tab clicada
+        local tab = tabsFrame:FindFirstChild(name)
+        if tab then
+            tab.Visible = true
+        end
+    end)
+    tabButtons[name] = btn
+end
+
+-- Criando os botões de tabs
+createTabButton("AutoFarm", 60)
+createTabButton("Quests", 100)
+createTabButton("ItemsFarm", 140)
+createTabButton("Status", 180)
+createTabButton("Config", 220)
+createTabButton("Misc", 260)
+
+-- ======= Conteúdo de exemplo para cada tab =======
+-- AutoFarm Tab
+local autoFarmLabel = Instance.new("TextLabel")
+autoFarmLabel.Size = UDim2.new(1, -20, 0, 30)
+autoFarmLabel.Position = UDim2.new(0, 10, 0, 10)
+autoFarmLabel.Text = "Auto Farm: Aqui você adiciona suas funções de farm"
+autoFarmLabel.BackgroundTransparency = 1
+autoFarmLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+autoFarmLabel.Font = Enum.Font.Gotham
+autoFarmLabel.TextScaled = true
+autoFarmLabel.Parent = autoFarmTab
+
+-- Quests Tab
+local questsLabel = Instance.new("TextLabel")
+questsLabel.Size = UDim2.new(1, -20, 0, 30)
+questsLabel.Position = UDim2.new(0, 10, 0, 10)
+questsLabel.Text = "Quests: Aqui você adiciona suas funções de quests"
+questsLabel.BackgroundTransparency = 1
+questsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+questsLabel.Font = Enum.Font.Gotham
+questsLabel.TextScaled = true
+questsLabel.Parent = questsTab
+
+-- Items Tab
+local itemsLabel = Instance.new("TextLabel")
+itemsLabel.Size = UDim2.new(1, -20, 0, 30)
+itemsLabel.Position = UDim2.new(0, 10, 0, 10)
+itemsLabel.Text = "Itens: Adicione aqui suas funções para pegar itens"
+itemsLabel.BackgroundTransparency = 1
+itemsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+itemsLabel.Font = Enum.Font.Gotham
+itemsLabel.TextScaled = true
+itemsLabel.Parent = itemsTab
+
+-- Status Tab
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -20, 0, 30)
+statusLabel.Position = UDim2.new(0, 10, 0, 10)
+statusLabel.Text = "Status: Exibir status do jogador"
+statusLabel.BackgroundTransparency = 1
+statusLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextScaled = true
+statusLabel.Parent = statusTab
+
+-- Config Tab
+local configLabel = Instance.new("TextLabel")
+configLabel.Size = UDim2.new(1, -20, 0, 30)
+configLabel.Position = UDim2.new(0, 10, 0, 10)
+configLabel.Text = "Config: TweenSpeed e outras configs"
+configLabel.BackgroundTransparency = 1
+configLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+configLabel.Font = Enum.Font.Gotham
+configLabel.TextScaled = true
+configLabel.Parent = configTab
+
+-- Misc Tab
+local miscLabel = Instance.new("TextLabel")
+miscLabel.Size = UDim2.new(1, -20, 0, 30)
+miscLabel.Position = UDim2.new(0, 10, 0, 10)
+miscLabel.Text = "Misc: Funções extras, misc do Redz Hub"
+miscLabel.BackgroundTransparency = 1
+miscLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+miscLabel.Font = Enum.Font.Gotham
+miscLabel.TextScaled = true
+miscLabel.Parent = miscTab
+
+-- ======= Botão Fechar =======
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -35, 0, 5)
+closeButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Font = Enum.Font.GothamBold
+closeButton.TextScaled = true
+closeButton.Parent = mainFrame
+
+closeButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- ======= Inicializar primeira tab =======
+tabButtons["AutoFarm"]:MouseButton1Click()
